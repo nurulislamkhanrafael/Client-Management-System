@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients — ClientFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content page-enter">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Clients</h1>
+            <p class="page-subtitle">Manage your leads, active accounts, and client relationships.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="addClientBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Client</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Filter Chips -->
+        <div class="filter-chips" id="clientStatusChips" role="tablist" aria-label="Filter clients by status"></div>
+
+        <!-- Clients Card -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="input-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="clientSearchInput" class="form-control" placeholder="Search by name, company, or email...">
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <select id="clientStatusSelect" class="form-control" aria-label="Filter by status" style="min-width: 150px;">
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Lead">Lead</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="clientsTableWrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Client Modal -->
+  <div class="modal-overlay" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="clientModalTitle">Add Client</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="clientModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="clientForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="clientId">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientName" class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g. Sarah Jenkins" required>
+              <span class="form-error">Please enter the client's name.</span>
+            </div>
+            <div class="form-group">
+              <label for="clientCompany" class="form-label">Company</label>
+              <input type="text" id="clientCompany" class="form-control" placeholder="e.g. Northstar Digital">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientEmail" class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" id="clientEmail" class="form-control" placeholder="name@company.com" required>
+              <span class="form-error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+              <label for="clientPhone" class="form-label">Phone Number</label>
+              <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="clientStatus" class="form-label">Status <span class="req">*</span></label>
+            <select id="clientStatus" class="form-control" required>
+              <option value="Lead">Lead</option>
+              <option value="Active" selected>Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <span class="form-error">Please select a status.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="clientModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveClientBtn">Save Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/clients.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments — ClientFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content page-enter">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Payments &amp; Invoices</h1>
+            <p class="page-subtitle">Record client payments, track pending dues, and print clean invoices.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="addPaymentBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Invoice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <section class="mini-stats-grid" id="paymentStatsGrid"></section>
+
+        <!-- Payments Table Card -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="input-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="paymentSearchInput" class="form-control" placeholder="Search invoice #, client, or description...">
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <select id="paymentStatusFilter" class="form-control" aria-label="Filter by status" style="min-width: 140px;">
+                <option value="All">All Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Due">Due</option>
+              </select>
+              <select id="paymentClientFilter" class="form-control" aria-label="Filter by client" style="min-width: 170px;"></select>
+            </div>
+          </div>
+
+          <div id="paymentsTableWrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Payment Modal -->
+  <div class="modal-overlay" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="paymentModalTitle">New Invoice</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="paymentModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="paymentForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="paymentId">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paymentInvoice" class="form-label">Invoice Number <span class="req">*</span></label>
+              <input type="text" id="paymentInvoice" class="form-control" placeholder="INV-1044" required>
+              <span class="form-error">Invoice number is required.</span>
+            </div>
+            <div class="form-group">
+              <label for="paymentStatus" class="form-label">Status <span class="req">*</span></label>
+              <select id="paymentStatus" class="form-control" required>
+                <option value="Due">Due</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paymentClient" class="form-label">Client <span class="req">*</span></label>
+              <select id="paymentClient" class="form-control" required></select>
+              <span class="form-error">Please select a client.</span>
+            </div>
+            <div class="form-group">
+              <label for="paymentProject" class="form-label">Project (optional)</label>
+              <select id="paymentProject" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paymentAmount" class="form-label">Amount <span class="req">*</span></label>
+              <input type="number" id="paymentAmount" class="form-control" min="0.01" step="0.01" placeholder="2500" required>
+              <span class="form-error">Enter an amount greater than 0.</span>
+            </div>
+            <div class="form-group">
+              <label for="paymentDate" class="form-label">Invoice Date <span class="req">*</span></label>
+              <input type="date" id="paymentDate" class="form-control" required>
+              <span class="form-error">Please choose a date.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentDesc" class="form-label">Description</label>
+            <input type="text" id="paymentDesc" class="form-control" placeholder="e.g. 50% milestone deposit">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="paymentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePaymentBtn">Save Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Invoice Modal -->
+  <div class="modal-overlay" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header no-print">
+        <h2 class="modal-title" id="invoiceModalTitle">Invoice Preview</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="invoiceModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="invoicePreviewBody"></div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn btn-secondary" data-modal-close="invoiceModal">Close</button>
+        <button type="button" class="btn btn-primary" id="printInvoiceBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print Invoice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/payments.js"></script>
+</body>
+</html>

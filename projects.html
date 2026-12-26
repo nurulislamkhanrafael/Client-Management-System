@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — ClientFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content page-enter">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Projects</h1>
+            <p class="page-subtitle">Track deliverables, client assignments, deadlines, and budgets.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="addProjectBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Project</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <section class="mini-stats-grid" id="projectStatsGrid"></section>
+
+        <!-- Projects Table Card -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="input-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="projectSearchInput" class="form-control" placeholder="Search projects or clients...">
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <select id="projectStatusFilter" class="form-control" aria-label="Filter by status" style="min-width: 150px;">
+                <option value="All">All Statuses</option>
+                <option value="Planning">Planning</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Review">Review</option>
+                <option value="Completed">Completed</option>
+                <option value="On Hold">On Hold</option>
+              </select>
+              <select id="projectClientFilter" class="form-control" aria-label="Filter by client" style="min-width: 170px;"></select>
+            </div>
+          </div>
+
+          <div id="projectsTableWrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Project Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="projectModalTitle">Add Project</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="projectModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="projectForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="projectId">
+          <div class="form-group">
+            <label for="projectTitle" class="form-label">Project Title <span class="req">*</span></label>
+            <input type="text" id="projectTitle" class="form-control" placeholder="e.g. Brand Website Redesign" required>
+            <span class="form-error">Please enter a project title.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="projectClient" class="form-label">Client <span class="req">*</span></label>
+            <select id="projectClient" class="form-control" required></select>
+            <span class="form-error">Please select a client.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projectDeadline" class="form-label">Deadline <span class="req">*</span></label>
+              <input type="date" id="projectDeadline" class="form-control" required>
+              <span class="form-error">Please choose a valid deadline date.</span>
+            </div>
+            <div class="form-group">
+              <label for="projectBudget" class="form-label">Budget <span class="req">*</span></label>
+              <input type="number" id="projectBudget" class="form-control" min="0" step="0.01" placeholder="5000" required>
+              <span class="form-error">Please enter a valid budget amount.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectStatus" class="form-label">Status <span class="req">*</span></label>
+            <select id="projectStatus" class="form-control" required>
+              <option value="Planning">Planning</option>
+              <option value="In Progress" selected>In Progress</option>
+              <option value="Review">Review</option>
+              <option value="Completed">Completed</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+            <span class="form-error">Please select a status.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="projectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProjectBtn">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/projects.js"></script>
+</body>
+</html>

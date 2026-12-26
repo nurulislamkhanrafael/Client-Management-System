@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ClientFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content page-enter">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="dashboardGreeting">Welcome back</h1>
+            <p class="page-subtitle" id="dashboardDate">Here's an overview of your client business today.</p>
+          </div>
+          <div class="page-actions">
+            <a href="clients.html?new=1" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Client</span>
+            </a>
+            <a href="payments.html?new=1" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Invoice</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <section class="kpi-grid" aria-label="Key metrics">
+          <article class="card card-interactive kpi-card" style="--kpi-accent: var(--color-primary);">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Clients</span>
+              <span class="kpi-icon kpi-icon-indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiTotalClients">0</div>
+            <div class="kpi-meta" id="kpiClientsMeta"></div>
+          </article>
+
+          <article class="card card-interactive kpi-card" style="--kpi-accent: #6366f1;">
+            <div class="kpi-top">
+              <span class="kpi-label">Active Projects</span>
+              <span class="kpi-icon kpi-icon-info" style="background: var(--color-info-bg); color: var(--color-info);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiActiveProjects">0</div>
+            <div class="kpi-meta" id="kpiProjectsMeta"></div>
+          </article>
+
+          <article class="card card-interactive kpi-card" style="--kpi-accent: var(--color-warning);">
+            <div class="kpi-top">
+              <span class="kpi-label">Pending Payments</span>
+              <span class="kpi-icon kpi-icon-warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiPendingPayments">$0</div>
+            <div class="kpi-meta" id="kpiPendingMeta"></div>
+          </article>
+
+          <article class="card card-interactive kpi-card" style="--kpi-accent: var(--color-success);">
+            <div class="kpi-top">
+              <span class="kpi-label">Monthly Revenue</span>
+              <span class="kpi-icon kpi-icon-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiMonthlyRevenue">$0</div>
+            <div class="kpi-meta" id="kpiRevenueMeta"></div>
+          </article>
+        </section>
+
+        <!-- Primary Grid: Revenue Chart + Recent Activity -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Revenue Overview</h2>
+                <p class="card-subtitle">Paid vs. pending invoices across the last 6 months</p>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span class="legend-item">
+                  <span class="legend-dot" style="background: var(--chart-paid);"></span>
+                  Paid
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot" style="background: var(--chart-due);"></span>
+                  Due
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" id="revenueChartContainer">
+                <canvas id="revenueChart" aria-label="Monthly revenue bar chart"></canvas>
+                <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Activity</h2>
+                <p class="card-subtitle">Latest updates across your workspace</p>
+              </div>
+            </div>
+            <div class="card-body" id="recentActivityList"></div>
+          </div>
+        </section>
+
+        <!-- Secondary Grid: Upcoming Deadlines + Pending Invoices -->
+        <section class="dashboard-secondary-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upcoming Deadlines</h2>
+                <p class="card-subtitle">Active projects sorted by due date</p>
+              </div>
+              <a href="projects.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div class="card-body" id="upcomingDeadlinesList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pending Invoices</h2>
+                <p class="card-subtitle">Awaiting payment from clients</p>
+              </div>
+              <a href="payments.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div class="card-body" id="pendingInvoicesList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Details — ClientFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="main-content page-enter">
+        <div style="margin-bottom: 16px;">
+          <a href="clients.html" class="btn btn-ghost btn-sm" style="padding-left: 8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to Clients</span>
+          </a>
+        </div>
+
+        <div id="clientDetailsRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Client Modal -->
+  <div class="modal-overlay" id="editClientModal" role="dialog" aria-modal="true" aria-labelledby="editClientModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editClientModalTitle">Edit Client</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="editClientModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="editClientForm" novalidate>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="detailClientName" class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="detailClientName" class="form-control" required>
+              <span class="form-error">Please enter the client's name.</span>
+            </div>
+            <div class="form-group">
+              <label for="detailClientCompany" class="form-label">Company</label>
+              <input type="text" id="detailClientCompany" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="detailClientEmail" class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" id="detailClientEmail" class="form-control" required>
+              <span class="form-error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+              <label for="detailClientPhone" class="form-label">Phone Number</label>
+              <input type="tel" id="detailClientPhone" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="detailClientStatus" class="form-label">Status</label>
+            <select id="detailClientStatus" class="form-control">
+              <option value="Lead">Lead</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="editClientModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Add Project Modal -->
+  <div class="modal-overlay" id="quickProjectModal" role="dialog" aria-modal="true" aria-labelledby="qpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="qpModalTitle">Add Project for Client</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="quickProjectModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="quickProjectForm" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="qpTitle" class="form-label">Project Title <span class="req">*</span></label>
+            <input type="text" id="qpTitle" class="form-control" placeholder="e.g. Website Redesign" required>
+            <span class="form-error">Please enter a project title.</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qpDeadline" class="form-label">Deadline <span class="req">*</span></label>
+              <input type="date" id="qpDeadline" class="form-control" required>
+              <span class="form-error">Please choose a deadline date.</span>
+            </div>
+            <div class="form-group">
+              <label for="qpBudget" class="form-label">Budget <span class="req">*</span></label>
+              <input type="number" id="qpBudget" class="form-control" min="0" step="0.01" placeholder="5000" required>
+              <span class="form-error">Enter a valid budget amount.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="qpStatus" class="form-label">Status</label>
+            <select id="qpStatus" class="form-control">
+              <option value="Planning">Planning</option>
+              <option value="In Progress" selected>In Progress</option>
+              <option value="Review">Review</option>
+              <option value="Completed">Completed</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="quickProjectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Add Payment Modal -->
+  <div class="modal-overlay" id="quickPaymentModal" role="dialog" aria-modal="true" aria-labelledby="qpayModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="qpayModalTitle">New Invoice for Client</h2>
+        <button type="button" class="btn-icon btn-icon-sm" data-modal-close="quickPaymentModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="quickPaymentForm" novalidate>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qpayInvoice" class="form-label">Invoice # <span class="req">*</span></label>
+              <input type="text" id="qpayInvoice" class="form-control" required>
+              <span class="form-error">Invoice number is required.</span>
+            </div>
+            <div class="form-group">
+              <label for="qpayStatus" class="form-label">Status</label>
+              <select id="qpayStatus" class="form-control">
+                <option value="Due" selected>Due</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qpayAmount" class="form-label">Amount <span class="req">*</span></label>
+              <input type="number" id="qpayAmount" class="form-control" min="0.01" step="0.01" placeholder="2500" required>
+              <span class="form-error">Enter a valid amount greater than 0.</span>
+            </div>
+            <div class="form-group">
+              <label for="qpayDate" class="form-label">Date <span class="req">*</span></label>
+              <input type="date" id="qpayDate" class="form-control" required>
+              <span class="form-error">Please select a date.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="qpayProject" class="form-label">Project (optional)</label>
+            <select id="qpayProject" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="qpayDesc" class="form-label">Description</label>
+            <input type="text" id="qpayDesc" class="form-control" placeholder="e.g. Milestone 2 delivery">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="quickPaymentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/client-details.js"></script>
+</body>
+</html>
